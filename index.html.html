@@ -1,0 +1,1036 @@
+# Create the user's requested index.html file using their original code
+html_content = """<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המדריך השלם למורה לשימוש ב-Padlet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2E8B57;
+            --secondary: #4682B4;
+            --accent: #FF6B35;
+            --light: #F8F9FA;
+            --dark: #2C3E50;
+            --success: #28A745;
+            --warning: #FFC107;
+            --info: #17A2B8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-radius: 20px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .nav-item {
+            background: linear-gradient(135deg, var(--light) 0%, #e3f2fd 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #e3f2fd 0%, var(--light) 100%);
+        }
+
+        /* Content Sections */
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .section h3 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin: 30px 0 15px 0;
+            border-right: 4px solid var(--accent);
+            padding-right: 15px;
+        }
+
+        .section h4 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin: 20px 0 10px 0;
+        }
+
+        /* Special Boxes */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f1f8e9 100%);
+            border: 2px solid var(--info);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-right: 6px solid var(--info);
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid var(--warning);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-right: 6px solid var(--warning);
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c8e6c9 100%);
+            border: 2px solid var(--success);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-right: 6px solid var(--success);
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .step {
+            background: linear-gradient(135deg, var(--light) 0%, #e8f5e8 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border-right: 5px solid var(--primary);
+            position: relative;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 1.2rem;
+        }
+
+        .step h4 {
+            margin-top: 0;
+            margin-right: 60px;
+        }
+
+        /* Ideas Grid */
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .idea-card {
+            background: linear-gradient(135deg, white 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border-top: 4px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .idea-number {
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        li {
+            background: var(--light);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary);
+            position: relative;
+            padding-right: 50px;
+        }
+
+        li::before {
+            content: '✓';
+            background: var(--success);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Privacy Settings */
+        .privacy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .privacy-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .privacy-card.recommended {
+            border-color: var(--success);
+            background: linear-gradient(135deg, #d4edda 0%, white 100%);
+        }
+
+        .privacy-card.warning {
+            border-color: var(--warning);
+            background: linear-gradient(135deg, #fff3cd 0%, white 100%);
+        }
+
+        .privacy-card.danger {
+            border-color: #dc3545;
+            background: linear-gradient(135deg, #f8d7da 0%, white 100%);
+        }
+
+        .privacy-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+        }
+
+        .footer h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>המדריך השלם למורה לשימוש ב-Padlet</h1>
+            <p>לוח שיתופי דיגיטלי לקידום למידה אקטיביות ושיתופיות</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <h2>תוכן עניינים</h2>
+            <div class="nav-grid">
+                <a href="#intro" class="nav-item">מה זה Padlet?</a>
+                <a href="#getting-started" class="nav-item">התחלה מהירה</a>
+                <a href="#privacy" class="nav-item">הגדרות פרטיות ובטיחות</a>
+                <a href="#layouts" class="nav-item">סוגי פריסות</a>
+                <a href="#ideas" class="nav-item">40 רעיונות לכיתה</a>
+                <a href="#tips" class="nav-item">טיפים והנחיות</a>
+                <a href="#troubleshooting" class="nav-item">פתרון בעיות</a>
+            </div>
+        </nav>
+
+        <!-- Introduction -->
+        <section id="intro" class="section">
+            <h2>מה זה Padlet?</h2>
+            
+            <div class="info-box">
+                <h4>Padlet הוא כלי מקוון שמתואר בצורה הטובה ביותר כלוח מודעות דיגיטלי שיתופי</h4>
+                <p>הוא מאפשר למורים ותלמידים לפרסם "פתקיות" דיגיטליות על גבי עמוד משותף בזמן אמת.</p>
+            </div>
+
+            <h3>מה מיוחד ב-Padlet?</h3>
+            <ul>
+                <li>נגישות מכל מכשיר: עובד על מחשבים, טאבלטים וסמארטפונים</li>
+                <li>ללא הורדה: פועל דרך הדפדפן - אין צורך להתקין תוכנה</li>
+                <li>שיתופי בזמן אמת: כל השינויים נראים מיד לכל המשתתפים</li>
+                <li>תוכן עשיר: תמיכה בטקסט, תמונות, סרטונים, קישורים וקבצים</li>
+                <li>קל לשימוש: ממשק פשוט ואינטואיטיבי</li>
+            </ul>
+
+            <h3>יתרונות פדגוגיים</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <h4>עידוד השתתפות</h4>
+                    <p>גם תלמידים ביישנים יכולים להשתתף</p>
+                </div>
+                <div class="idea-card">
+                    <h4>למידה שיתופיות</h4>
+                    <p>תלמידים רואים ולומדים מעבודות חבריהם</p>
+                </div>
+                <div class="idea-card">
+                    <h4>תיעוד למידה</h4>
+                    <p>שמירה קלה של כל התהליך</p>
+                </div>
+                <div class="idea-card">
+                    <h4>גיוון בהוראה</h4>
+                    <p>עשרות דרכים יצירתיות לשלב בשיעור</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Getting Started -->
+        <section id="getting-started" class="section">
+            <h2>התחלה מהירה</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>יצירת חשבון</h4>
+                    <p>היכנסו לאתר: <strong>padlet.com</strong><br>
+                    לחצו על "Sign Up" (הרשמה)<br>
+                    בחרו באחת מהאפשרויות: הרשמה עם אימייל, Google או Microsoft</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>יצירת Padlet ראשון</h4>
+                    <p>לחצו על "Make a Padlet"<br>
+                    בחרו פריסה (לתחילה מומלץ "Wall")<br>
+                    תנו שם לקיר שלכם<br>
+                    הוסיפו תיאור קצר</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>התאמה אישית</h4>
+                    <p>כותרת ותיאור: שם ברור ומשמעותי<br>
+                    אייקון: בחירת סמל מזהה<br>
+                    רקע: תמונה רלוונטיות או צבע נקי<br>
+                    כתובת URL: שנו לכתובת קלה לזכירה</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>הוספת תוכן</h4>
+                    <p>לחיצה כפולה במקום ריק = פתקית חדשה<br>
+                    הוספת שם של הכותב<br>
+                    תוכן עשיר: טקסט, תמונות, סרטונים, קישורים<br>
+                    עריכה: העברת עכבר על פתקית + לחיצה על עיפרון</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h4>שיתוף עם התלמידים</h4>
+                    <p>לחצו על כפתור "Share"<br>
+                    העתיקו את הקישור<br>
+                    שיתוף דרך: וואטסאפ, אימייל, QR קוד או הטמעה באתר</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Settings -->
+        <section id="privacy" class="section">
+            <h2>הגדרות פרטיות ובטיחות</h2>
+
+            <h3>רמות פרטיות בסיסיות</h3>
+            <div class="privacy-grid">
+                <div class="privacy-card recommended">
+                    <div class="privacy-icon">🔒</div>
+                    <h4>Secret (מומלץ לכיתות)</h4>
+                    <p>נגיש רק למי שיש לו קישור<br>
+                    לא מופיע במנועי חיפוש<br>
+                    <strong>מתי להשתמש:</strong> רוב השימושים הכיתתיים</p>
+                </div>
+
+                <div class="privacy-card recommended">
+                    <div class="privacy-icon">🔐</div>
+                    <h4>Secret - Password</h4>
+                    <p>דורש סיסמה נוספת<br>
+                    הגנה מירבית<br>
+                    <strong>מתי להשתמש:</strong> תוכן רגיש או בחינות</p>
+                </div>
+
+                <div class="privacy-card warning">
+                    <div class="privacy-icon">👥</div>
+                    <h4>Organization Only</h4>
+                    <p>נגיש רק לחברי בית הספר<br>
+                    מחייב התחברות<br>
+                    שמות מופיעים אוטומטית</p>
+                </div>
+
+                <div class="privacy-card danger">
+                    <div class="privacy-icon">🌐</div>
+                    <h4>Public (לא מומלץ!)</h4>
+                    <p>פתוח לכולם<br>
+                    מופיע בחיפושים<br>
+                    <strong>נמנע מהשימוש עם תלמידים</strong></p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>כללי בטיחות חשובים:</h4>
+                <ul>
+                    <li>השתמשו תמיד ברמת פרטיות "Secret" או "Secret-Password"</li>
+                    <li>הסבירו לתלמידים לא לשתף מידע אישי</li>
+                    <li>הפעילו "אישור פוסטים" אם יש חשש מתוכן לא מתאים</li>
+                    <li>שמרו את הקישורים במקום מאובטח</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Layout Types -->
+        <section id="layouts" class="section">
+            <h2>סוגי פריסות</h2>
+
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <h4>1. קיר (Wall) - הבסיסי ביותר</h4>
+                    <p><strong>מתי להשתמש:</strong> סיעור מוחות, איסוף רעיונות, משוב</p>
+                </div>
+
+                <div class="idea-card">
+                    <h4>2. רשימה (Stream)</h4>
+                    <p><strong>מתי להשתמש:</strong> עדכונים כרונולוגיים, יומן כיתה</p>
+                </div>
+
+                <div class="idea-card">
+                    <h4>3. רשת (Grid)</h4>
+                    <p><strong>מתי להשתמש:</strong> השוואות, תערוכות עבודות</p>
+                </div>
+
+                <div class="idea-card">
+                    <h4>4. מדפים (Shelf)</h4>
+                    <p><strong>מתי להשתמש:</strong> קטגוריות, ארגון לפי נושאים</p>
+                </div>
+
+                <div class="idea-card">
+                    <h4>5. מפה (Map)</h4>
+                    <p><strong>מתי להשתמש:</strong> גיאוגרפיה, היסטוריה, טיולים</p>
+                </div>
+
+                <div class="idea-card">
+                    <h4>6. ציר זמן (Timeline)</h4>
+                    <p><strong>מתי להשתמש:</strong> היסטוריה, שלבי פרויקט</p>
+                </div>
+
+                <div class="idea-card">
+                    <h4>7. קנבס (Canvas)</h4>
+                    <p><strong>מתי להשתמש:</strong> מפות חשיבה, תרשימי זרימה</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 40 Ideas -->
+        <section id="ideas" class="section">
+            <h2>40 רעיונות מעשיים לכיתה</h2>
+
+            <h3>פעילויות פתיחה (5 דקות)</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-number">1</div>
+                    <h4>מצב רוח</h4>
+                    <p>כל תלמיד מוסיף אמוג'י שמתאר את מצב הרוח שלו</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">2</div>
+                    <h4>מילת היום</h4>
+                    <p>הוספת מילה אחת הקשורה לנושא השיעור</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">3</div>
+                    <h4>ציפיות</h4>
+                    <p>מה אני מצפה ללמוד היום?</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">4</div>
+                    <h4>חידוש</h4>
+                    <p>משהו חדש שקרה לי מאתמול</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">5</div>
+                    <h4>כרטיס כניסה</h4>
+                    <p>שאלה קצרה על שיעור קודם</p>
+                </div>
+            </div>
+
+            <h3>למידה אקטיביות</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-number">6</div>
+                    <h4>סיעור מוחות קולקטיבי</h4>
+                    <p>איסוף רעיונות על נושא חדש</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">7</div>
+                    <h4>בנק שאלות</h4>
+                    <p>תלמידים מוסיפים שאלות שעלו להם</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">8</div>
+                    <h4>מילון שיתופי</h4>
+                    <p>הגדרות למונחים חדשים</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">9</div>
+                    <h4>בנק דוגמאות</h4>
+                    <p>דוגמאות מהחיים לתאוריה</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">10</div>
+                    <h4>קישורים מועילים</h4>
+                    <p>שיתוף מקורות שמצאו</p>
+                </div>
+            </div>
+
+            <h3>למידה חוקרת</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-number">11</div>
+                    <h4>תחנות מחקר</h4>
+                    <p>כל קבוצה חוקרת היבט אחר</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">12</div>
+                    <h4>הוכחות ונגדים</h4>
+                    <p>העלאת טיעונים בעד ונגד</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">13</div>
+                    <h4>היסטוריה חיה</h4>
+                    <p>תלמידים מגלמים דמויות היסטוריות</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">14</div>
+                    <h4>מעבדה וירטואלית</h4>
+                    <p>תיעוד ניסויים עם תמונות</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">15</div>
+                    <h4>גלריית תגליות</h4>
+                    <p>שיתוף ממצאים מחקריים</p>
+                </div>
+            </div>
+
+            <h3>חשיבה ביקורתית</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-number">16</div>
+                    <h4>זום פנים</h4>
+                    <p>הסתכלות על נושא מזוויות שונות</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">17</div>
+                    <h4>מה אם?</h4>
+                    <p>תרחישים היפותטיים</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">18</div>
+                    <h4>השוואות</h4>
+                    <p>בין תקופות, תאוריות, דמויות</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">19</div>
+                    <h4>סיבה ותוצאה</h4>
+                    <p>ניתוח קשרים</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">20</div>
+                    <h4>דילמות אתיות</h4>
+                    <p>דיון במצבים מורכבים</p>
+                </div>
+            </div>
+
+            <h3>יצירתיות וביטוי</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-number">21</div>
+                    <h4>גלריית אמנות</h4>
+                    <p>הצגת יצירות תלמידים</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">22</div>
+                    <h4>כתיבה שיתופית</h4>
+                    <p>בניית סיפור ביחד</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">23</div>
+                    <h4>שירה כיתתית</h4>
+                    <p>חיבור שיר על הנושא</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">24</div>
+                    <h4>סרטונים קצרים</h4>
+                    <p>הסבר מושגים בסרטון 60 שניות</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">25</div>
+                    <h4>אינפוגרפיקה</h4>
+                    <p>יצירת אינפוגרפיקות</p>
+                </div>
+            </div>
+
+            <h3>הערכה ומשוב</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-number">26</div>
+                    <h4>כרטיס יציאה</h4>
+                    <p>מה למדתי? מה עדיין לא ברור?</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">27</div>
+                    <h4>הערכה עצמית</h4>
+                    <p>ציון עצמי עם הנמקה</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">28</div>
+                    <h4>הערכת עמיתים</h4>
+                    <p>משוב הדדי על עבודות</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">29</div>
+                    <h4>רפלקציה שבועית</h4>
+                    <p>מחשבות על התקדמות</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">30</div>
+                    <h4>יעדים אישיים</h4>
+                    <p>קביעת מטרות למידה</p>
+                </div>
+            </div>
+
+            <h3>קשר לעולם האמיתי</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-number">31</div>
+                    <h4>חדשות עדכניות</h4>
+                    <p>קישור הנושא לאקטואליה</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">32</div>
+                    <h4>קריירות</h4>
+                    <p>איך הנושא קשור למקצועות שונים</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">33</div>
+                    <h4>פתרון בעיות</h4>
+                    <p>בעיות אמיתיות מהסביבה</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">34</div>
+                    <h4>ראיונות</h4>
+                    <p>עם אנשי מקצוע בתחום</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">35</div>
+                    <h4>פרויקטים קהילתיים</h4>
+                    <p>תרומה לקהילה</p>
+                </div>
+            </div>
+
+            <h3>חמש יבשות - פתרון בעיות</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-number">36</div>
+                    <h4>זיהוי הבעיה</h4>
+                    <p>איסוף מקרים ובעיות מהשטח לניתוח משותף</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">37</div>
+                    <h4>סיעור פתרונות</h4>
+                    <p>רעיונות יצירתיים לפתרון בעיה אמיתית</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">38</div>
+                    <h4>הערכת חלופות</h4>
+                    <p>שקלול יתרונות וחסרונות של פתרונות שונים</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">39</div>
+                    <h4>תכנון יישום</h4>
+                    <p>שלבים מעשיים ליישום הפתרון הנבחר</p>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-number">40</div>
+                    <h4>הערכה ושיפור</h4>
+                    <p>בדיקת יעילות הפתרון והפקת לקחים</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips and Guidelines -->
+        <section id="tips" class="section">
+            <h2>טיפים והנחיות לשימוש יעיל</h2>
+
+            <div class="success-box">
+                <h4>שקלו לפני השימוש</h4>
+                <ul>
+                    <li>מטרת הפעילות: מה בדיוק רוצים להשיג?</li>
+                    <li>גיל התלמידים: התאמת הפעילות לרמת הכיתה</li>
+                    <li>זמן זמין: כמה זמן יש בפועל?</li>
+                    <li>משאבים טכניים: כמה מכשירים זמינים?</li>
+                </ul>
+            </div>
+
+            <h3>עקרונות לשימוש מוצלח</h3>
+
+            <h4>לפני השיעור:</h4>
+            <ul>
+                <li>תכננו מראש: בדקו שהקישור עובד</li>
+                <li>הוראות ברורות: מה בדיוק צריך לעשות?</li>
+                <li>דוגמה: הוסיפו פתקית לדוגמה</li>
+                <li>תחומי אחריות: אם יש עבודת קבוצות - חלקו תפקידים</li>
+            </ul>
+
+            <h4>במהלך השיעור:</h4>
+            <ul>
+                <li>הדרכה קצרה: 2-3 דקות הסבר איך להשתמש</li>
+                <li>מעקב אקטיבי: הסתכלו על הפתקיות שמתווספות</li>
+                <li>עידוד: הכירו בתרומות איכותיות</li>
+                <li>הנחייה: כוונו אם התלמידים סוטים מהנושא</li>
+            </ul>
+
+            <h4>אחרי השיעור:</h4>
+            <ul>
+                <li>סיכום: הדגישו תובנות מעניינות שעלו</li>
+                <li>שמירה: ייצאו או ארכבו את הקיר</li>
+                <li>רפלקציה: מה עבד? מה אפשר לשפר?</li>
+                <li>שיתוף: הציגו תוצאות למורים אחרים</li>
+            </ul>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting" class="section">
+            <h2>פתרון בעיות נפוצות</h2>
+
+            <h3>בעיות גישה</h3>
+            <div class="info-box">
+                <h4>שכחתי את הסיסמה</h4>
+                <p>ב"Settings" של הקיר ניתן לאפס</p>
+            </div>
+
+            <div class="info-box">
+                <h4>התלמידים לא יכולים להיכנס</h4>
+                <p>בדקו שרמת הפרטיות מאפשרת גישה<br>
+                ודאו שהקישור נשלח נכון (לא חתוך)</p>
+            </div>
+
+            <h3>בעיות טכניות</h3>
+            <div class="warning-box">
+                <h4>פתרונות מהירים:</h4>
+                <ul>
+                    <li>הקיר לא נטען: רעננו את הדף (F5)</li>
+                    <li>לא מצליח להעלות תמונות: בדקו גודל הקובץ (מקסימום 25MB)</li>
+                    <li>השינויים לא נשמרים: בדקו חיבור האינטרנט</li>
+                </ul>
+            </div>
+
+            <h3>אתגרים נפוצים ופתרונות</h3>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <h4>"יש לי רק כמה מכשירים בכיתה"</h4>
+                    <p>עבודה בתורות - תלמיד אחד מקליד עבור הקבוצה<br>
+                    "עמדת המחשב" - תלמידים מוסיפים בהפסקות</p>
+                </div>
+                <div class="idea-card">
+                    <h4>"תלמידים מתבלבלים טכנית"</h4>
+                    <p>הכינו מדריך חזותי פשוט<br>
+                    הקצו "מומחה טכני" - תלמיד שעוזר לאחרים</p>
+                </div>
+                <div class="idea-card">
+                    <h4>"חוששת מתוכן לא מתאים"</h4>
+                    <p>הפעילו "אישור פוסטים" בהגדרות<br>
+                    קבעו כללי התנהגות ברורים מהתחלה</p>
+                </div>
+                <div class="idea-card">
+                    <h4>"התלמידים לא משתתפים"</h4>
+                    <p>הפכו להשתתפות חובה עם ציון<br>
+                    שלבו אלמנטים תחרותיים (הצבעות)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <h3>סיכום</h3>
+            <p>Padlet הוא כלי רב עוצמה שיכול להפוך את הכיתה שלכם למרחב למידה דינמי ומעורר השראה.</p>
+            <p><strong>המפתח להצלחה:</strong> התחלה קטנה, תרגול קבוע, יצירתיות ושיתוף ניסיון</p>
+            <br>
+            <p><em>המדריך הזה נכתב במיוחד עבור מורים ישראלים</em></p>
+            <p><strong>גרסה:</strong> 1.0 | <strong>תאריך עדכון:</strong> ספטמבר 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Print functionality
+        function printGuide() {
+            window.print();
+        }
+
+        // Add print button
+        const printButton = document.createElement('button');
+        printButton.innerHTML = '🖨️ הדפס מדריך';
+        printButton.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        `;
+        printButton.addEventListener('click', printGuide);
+        printButton.addEventListener('mouseover', function() {
+            this.style.transform = 'translateY(-2px)';
+            this.style.boxShadow = '0 6px 20px rgba(0,0,0,0.3)';
+        });
+        printButton.addEventListener('mouseout', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+        });
+        document.body.appendChild(printButton);
+
+        // Back to top button
+        const backToTopButton = document.createElement('button');
+        backToTopButton.innerHTML = '⬆️ חזרה למעלה';
+        backToTopButton.style.cssText = `
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        `;
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Show/hide back to top button based on scroll
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.opacity = '1';
+                backToTopButton.style.visibility = 'visible';
+            } else {
+                backToTopButton.style.opacity = '0';
+                backToTopButton.style.visibility = 'hidden';
+            }
+        });
+
+        document.body.appendChild(backToTopButton);
+    </script>
+</body>
+</html>
+"""
+with open('/mnt/data/index.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+'/mnt/data/index.html'
